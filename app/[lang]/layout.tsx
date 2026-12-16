@@ -15,6 +15,7 @@ const GOOGLE_ANALYTICS_TAG = "GT-5M3JQ5ST";
 const CONTACT_CONVERSION = `${GOOGLE_ADS_ID}/CgOrCMCx4YsdEIjXhO1E`;
 const CALL_CONVERSION_VALUE = 1.0;
 const CHAT_CONVERSION_VALUE = 0.1;
+const CONTENTSQUARE_TAG_ID = "79a767f776d69";
 
 const archivo = Archivo({
   variable: "--font-archivo",
@@ -123,6 +124,7 @@ gtag('config', '${GOOGLE_ANALYTICS_TAG}');`}
   });
 });`}
         </Script>
+        <Script src={`https://t.contentsquare.net/uxa/${CONTENTSQUARE_TAG_ID}.js`} strategy="afterInteractive" />
       </body>
     </html>
   );
