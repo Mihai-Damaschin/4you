@@ -633,11 +633,11 @@ a:hover { color: var(--accent); }
   .call-card-wrap { flex: none; width: min(460px, 100%); min-width: 0; }
 }
 
-/* ---------- responsive: phones (< 760px) — one section per screen, centred ---------- */
+/* ---------- responsive: phones (< 760px) — centred, compact spacing ---------- */
 
 @media (max-width: 759px) {
-  /* Each section after the hero sits about half a screen away from the next (25svh on each side). */
-  :root { --header-h: 71px; --section-gap-m: max(120px, 25svh); --screen-m: calc(100svh - var(--header-h) - var(--bottom-bar-h)); }
+  /* Space above and below each section after the hero. */
+  :root { --header-h: 71px; --section-gap-m: 48px; --screen-m: calc(100svh - var(--header-h) - var(--bottom-bar-h)); }
 
   .header-inner { flex-wrap: nowrap; }
   .lang a { height: 34px; min-width: 38px; }
@@ -653,11 +653,11 @@ a:hover { color: var(--accent); }
   }
   .hero-cta { margin-top: 4px; }
 
-  /* Screen 2: the call card alone, centred. */
-  .call-card-wrap { min-height: var(--screen-m); justify-content: center; }
+  /* The call card follows the hero directly. */
+  .call-card-wrap { padding-bottom: var(--section-gap-m); }
 
   /* Screen 3: the night photo, darkened, with the text centred on it. */
-  .banner { height: min(var(--screen-m), 760px); border-top: 0; margin-bottom: var(--section-gap-m); }
+  .banner { height: min(var(--screen-m), 760px); border-top: 0; }
   .banner-shade {
     background:
       radial-gradient(ellipse 90% 60% at 50% 50%, rgba(11, 11, 12, 0.72) 0%, rgba(11, 11, 12, 0.45) 100%),
