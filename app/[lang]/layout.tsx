@@ -5,7 +5,7 @@ import Script from "next/script";
 import { Archivo, Barlow_Condensed, Roboto, Roboto_Condensed } from "next/font/google";
 import { getDictionary } from "@/lib/dictionaries";
 import { LOCALES, OG_LOCALE, hasLocale, languageAlternates, localePath } from "@/lib/i18n";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, OG_IMAGE } from "@/lib/site";
 import "../globals.css";
 
 const GOOGLE_ADS_ID = "AW-18482277256";
@@ -70,6 +70,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       alternateLocale: LOCALES.filter((l) => l !== lang).map((l) => OG_LOCALE[l]),
       title: meta.ogTitle,
       description: meta.description,
+      images: [OG_IMAGE],
     },
     twitter: { card: "summary_large_image" },
     robots: { index: true, follow: true, googleBot: { "max-image-preview": "large", "max-snippet": -1 } },

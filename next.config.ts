@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/ro", destination: "/", permanent: true },
       { source: "/ro/:slug", destination: "/:slug", permanent: true },
+      { source: "/ro/evacuator/chisinau", destination: "/evacuator/chisinau", permanent: true },
     ];
   },
   async rewrites() {
@@ -21,6 +22,8 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/ro" },
       // Any single segment that isn't a locale; unknown slugs still 404 (dynamicParams = false).
       { source: "/:slug((?!ru$|en$|ro$)[a-z0-9-]+)", destination: "/ro/:slug" },
+      // The Chișinău campaign page is the only two-segment route.
+      { source: "/evacuator/chisinau", destination: "/ro/evacuator/chisinau" },
     ];
   },
 };

@@ -6,7 +6,7 @@ import { getDictionary } from "@/lib/dictionaries";
 import { GALLERY } from "@/lib/gallery";
 import { LOCALES, OG_LOCALE, hasLocale, languageAlternates, localePath, type Locale } from "@/lib/i18n";
 import { LANDING_SLUGS, getLanding, type Landing } from "@/lib/landing";
-import { PHONE_E164, PHONE_LOCAL, SITE_NAME, SITE_URL, links } from "@/lib/site";
+import { PHONE_E164, PHONE_LOCAL, SITE_NAME, SITE_URL, links, OG_IMAGE } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
       locale: OG_LOCALE[lang],
       title: page.title,
       description: page.description,
+      images: [OG_IMAGE],
     },
   };
 }

@@ -22,7 +22,18 @@ export function MessengerButtons() {
   );
 }
 
-export function SiteHeader({ lang, t, slug }: { lang: Locale; t: Dictionary; slug?: string }) {
+// `minimal`: campaign pages — no section menu, and the ornament band shows under the header on every width.
+export function SiteHeader({
+  lang,
+  t,
+  slug,
+  minimal = false,
+}: {
+  lang: Locale;
+  t: Dictionary;
+  slug?: string;
+  minimal?: boolean;
+}) {
   const home = localePath(lang);
   // On the home page the anchors scroll in place; elsewhere they lead back to the home page section.
   const at = (id: string) => (slug ? `${home}#${id}` : `#${id}`);
@@ -43,25 +54,40 @@ export function SiteHeader({ lang, t, slug }: { lang: Locale; t: Dictionary; slu
               <span className="accent">4</span>YOU
             </span>
           </a>
-          <nav className="nav wide-only" aria-label={t.navLabel}>
-            {nav.map((n) => (
-              <a key={n.href} href={n.href}>
-                {n.label}
-              </a>
-            ))}
-          </nav>
+          {!minimal && (
+            <nav className="nav wide-only" aria-label={t.navLabel}>
+              {nav.map((n) => (
+                <a key={n.href} href={n.href}>
+                  {n.label}
+                </a>
+              ))}
+            </nav>
+          )}
           <div className="header-actions">
             <LangSwitch current={lang} label={t.langLabel} slug={slug} />
             <a href={links.tel} className="brush header-phone wide-only">
               <span className="brush-label display">
-                <span style={{ opacity: 0.75 }}>+373</span> 60 55 1000
+                {minimal ? (
+                  PHONE_LOCAL
+                ) : (
+                  <>
+                    <span style={{ opacity: 0.75 }}>+373</span> 60 55 1000
+                  </>
+                )}
               </span>
             </a>
           </div>
         </div>
       </header>
 
-      <VrejStrip thickness={22} className="narrow-only top-strip" />
+      {minimal ? (
+        // Same width as the content, like the band in the footer.
+        <div className="container header-strip">
+          <VrejStrip thickness={22} />
+        </div>
+      ) : (
+        <VrejStrip thickness={22} className="narrow-only top-strip" />
+      )}
     </>
   );
 }
@@ -168,17 +194,24 @@ export function SiteFooter({ lang, t, current }: { lang: Locale; t: Dictionary; 
         </div>
       </footer>
 
-      <div className="call-bar narrow-only">
-        <a href={links.tel} className="display call-bar-phone">
-          {PHONE_LOCAL}
-        </a>
-        <a href={links.viber} aria-label="Viber" className="call-bar-icon bg-viber">
-          <ViberIcon size={28} />
-        </a>
-        <a href={links.whatsapp} aria-label="WhatsApp" className="call-bar-icon bg-whatsapp">
-          <WhatsAppIcon size={28} />
-        </a>
-      </div>
+      <CallBar />
     </>
+  );
+}
+
+// Phone + messengers pinned to the bottom of the screen on phones.
+export function CallBar() {
+  return (
+    <div className="call-bar narrow-only">
+      <a href={links.tel} className="display call-bar-phone">
+        {PHONE_LOCAL}
+      </a>
+      <a href={links.viber} aria-label="Viber" className="call-bar-icon bg-viber">
+        <ViberIcon size={28} />
+      </a>
+      <a href={links.whatsapp} aria-label="WhatsApp" className="call-bar-icon bg-whatsapp">
+        <WhatsAppIcon size={28} />
+      </a>
+    </div>
   );
 }

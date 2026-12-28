@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
 import { LOCALES, languageAlternates, localePath } from "@/lib/i18n";
 import { LANDING_SLUGS } from "@/lib/landing";
+import { CHISINAU_SLUG } from "@/lib/landing/chisinau";
 import { SITE_URL } from "@/lib/site";
 
 const abs = (path: string) => new URL(path, SITE_URL).href;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return [undefined, ...LANDING_SLUGS].flatMap((slug) =>
+  return [undefined, CHISINAU_SLUG, ...LANDING_SLUGS].flatMap((slug) =>
     LOCALES.map((l) => ({
       url: abs(localePath(l, slug)),
       lastModified,
